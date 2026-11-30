@@ -8,13 +8,56 @@
     />
     <meta name="theme-color" content="#ff9bc9" />
     <title>江浙沪周末局 · 3D 盲盒抓娃娃机</title>
-    <script type="module" crossorigin src="./assets/index-BaiKJyh2.js"></script>
+    <script>
+      (function () {
+        if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+          CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, radii) {
+            var r = typeof radii === 'number' ? radii : Array.isArray(radii) ? radii[0] || 0 : 0;
+            if (w < 0) { x += w; w = -w; }
+            if (h < 0) { y += h; h = -h; }
+            r = Math.min(r, w / 2, h / 2);
+            this.moveTo(x + r, y);
+            this.arcTo(x + w, y, x + w, y + h, r);
+            this.arcTo(x + w, y + h, x, y + h, r);
+            this.arcTo(x, y + h, x, y, r);
+            this.arcTo(x, y, x + w, y, r);
+            this.closePath();
+            return this;
+          };
+        }
+        function showBootError(msg) {
+          var box = document.getElementById('bootErrBox');
+          var text = document.getElementById('bootErrText');
+          if (box && text) {
+            box.style.display = 'block';
+            text.textContent = '启动遇到小波动：' + String(msg || '网络较慢，请点重试');
+          }
+        }
+        window.addEventListener('error', function (e) {
+          showBootError((e && (e.message || (e.error && e.error.message))) || '脚本加载失败');
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          showBootError((e && e.reason && (e.reason.message || e.reason)) || '3D 模块加载中断');
+        });
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-2jPOQmLq.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/react-B6deicRf.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-DBEm7kuY.js">
-    <link rel="modulepreload" crossorigin href="./assets/physics-C7a9Ng-0.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-YfzMCryU.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-DRWUKx6o.css">
   </head>
-  <body>
-    <div id="root"></div>
+  <body style="margin:0;background:linear-gradient(160deg,#fff1f8 0%,#f1e6ff 52%,#e4f4ff 100%);">
+    <div id="root">
+      <div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px;text-align:center;color:#3d2247;font-family:'PingFang SC','Microsoft YaHei',-apple-system,sans-serif;background:linear-gradient(160deg,#fff1f8 0%,#f1e6ff 52%,#e4f4ff 100%);">
+        <div style="padding:6px 16px;border-radius:999px;font-size:11.5px;font-weight:800;color:#b54587;background:rgba(255,208,232,0.75);">✦ 同学群周末局 · 3D 物理盲盒机 ✦</div>
+        <div style="font-size:48px;display:flex;align-items:flex-end;gap:14px;margin:4px 0;"><span>🍢</span><span style="font-size:62px;">🏔️</span><span>🀄</span></div>
+        <h1 style="margin:0;font-size:26px;font-weight:900;color:#d63384;">江浙沪周末局 · 3D 盲盒机</h1>
+        <p style="margin:0;font-size:13px;font-weight:700;color:#846292;">正在加载 3D 物理引擎与 24 颗马卡龙盲盒，请稍等几秒…</p>
+        <div id="bootErrBox" style="display:none;margin-top:8px;max-width:86vw;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,0.92);border:1.5px solid #ff9ec9;color:#9e2a5c;font-size:12px;line-height:1.5;word-break:break-word;">
+          <div id="bootErrText"></div>
+          <button onclick="location.reload()" style="margin-top:8px;border:none;border-radius:999px;padding:8px 20px;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(135deg,#ff5ea8,#9b6bff);cursor:pointer;">重新加载</button>
+        </div>
+        <div style="position:fixed;bottom:24px;left:0;right:0;text-align:center;font-family:Georgia,'PingFang SC',serif;font-size:12px;font-weight:600;letter-spacing:0.8px;color:#8d6d96;">Crafted by 秦川 · 同学群周末局限定版</div>
+      </div>
+    </div>
   </body>
 </html>
